@@ -1,0 +1,54 @@
+{
+  "name": "hono-dx-starter",
+  "version": "1.0.0",
+  "description": "Laravel-grade DX with Hono-native Runtime",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "serve": "npm run dev",
+    "test": "vitest",
+    "test:watch": "vitest --watch",
+    "test:coverage": "vitest --coverage",
+    "migrate": "tsx scripts/migrate.ts",
+    "migrate:fresh": "tsx scripts/migrate-fresh.ts",
+    "db:seed": "tsx scripts/seed.ts",
+    "make:model": "tsx scripts/make-model.ts",
+    "make:handler": "tsx scripts/make-handler.ts",
+    "make:migration": "tsx scripts/make-migration.ts",
+    "deploy:vercel": "vercel",
+    "deploy:cloudflare": "wrangler deploy"
+  },
+  "keywords": [
+    "hono",
+    "laravel",
+    "typescript",
+    "drizzle",
+    "starter",
+    "boilerplate"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.705.0",
+    "@aws-sdk/s3-request-presigner": "^3.956.0",
+    "@hono/node-server": "^1.13.7",
+    "dotenv": "^17.2.3",
+    "drizzle-orm": "^0.45.1",
+    "eta": "^4.5.0",
+    "hono": "^4.6.14",
+    "postgres": "^3.4.7",
+    "zod": "^4.2.1"
+  },
+  "devDependencies": {
+    "@types/node": "^25.0.3",
+    "@vitest/coverage-v8": "^4.0.16",
+    "drizzle-kit": "^0.31.8",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vercel": "^50.1.3",
+    "vitest": "^4.0.16",
+    "wrangler": "^4.56.0"
+  }
+}

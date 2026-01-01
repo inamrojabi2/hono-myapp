@@ -1,0 +1,35 @@
+<% layout('/layouts/app') %>
+
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+  <h2><%= it.title %></h2>
+  <a href="/todos/create" class="btn">➕ Create New Todo</a>
+</div>
+
+<% if (it.todos.length === 0) { %>
+  <p style="color: #999;">No todos yet. Create your first one!</p>
+<% } else { %>
+  <div style="display: grid; gap: 1rem;">
+    <% it.todos.forEach(todo => { %>
+      <div style="border: 1px solid #ddd; padding: 1rem; border-radius: 5px; display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <h3 style="margin: 0; <%= todo.completed ? 'text-decoration: line-through; color: #999;' : '' %>">
+            <%= todo.title %>
+          </h3>
+          <small style="color: #999;">
+            <%= todo.completed ? '✅ Completed' : '⏳ Pending' %>
+          </small>
+        </div>
+        <div style="display: flex; gap: 0.5rem;">
+          <a href="/todos/<%= todo.id %>" class="btn">👁️ View</a>
+          <a href="/todos/<%= todo.id %>/edit" class="btn">✏️ Edit</a>
+          <form method="POST" action="/todos/<%= todo.id %>" style="display: inline;">
+            <input type="hidden" name="_method" value="DELETE">
+            <button type="submit" class="btn btn-danger" onclick="return confirm('Are you sure?')">
+              🗑️ Delete
+            </button>
+          </form>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+<% } %>

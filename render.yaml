@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: hono-dx-starter
+    runtime: node
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: hono-dx-db
+          property: connectionString
+      - key: NODE_ENV
+        value: production
+
+databases:
+  - name: hono-dx-db
+    databaseName: hono_dx_starter
+    user: hono_user

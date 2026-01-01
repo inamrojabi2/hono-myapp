@@ -1,0 +1,36 @@
+<% layout('/layouts/app') %>
+
+<div style="margin-bottom: 2rem;">
+  <a href="/todos" class="btn">← Back to List</a>
+</div>
+
+<div style="border: 1px solid #ddd; padding: 2rem; border-radius: 10px;">
+  <h2 style="<%= it.todo.completed ? 'text-decoration: line-through; color: #999;' : '' %>">
+    <%= it.todo.title %>
+  </h2>
+  
+  <div style="margin: 1rem 0;">
+    <strong>Status:</strong> 
+    <%= it.todo.completed ? '✅ Completed' : '⏳ Pending' %>
+  </div>
+  
+  <div style="margin: 1rem 0;">
+    <strong>Created:</strong> 
+    <%= new Date(it.todo.createdAt).toLocaleString() %>
+  </div>
+  
+  <div style="margin: 1rem 0;">
+    <strong>Updated:</strong> 
+    <%= new Date(it.todo.updatedAt).toLocaleString() %>
+  </div>
+
+  <div style="margin-top: 2rem; display: flex; gap: 0.5rem;">
+    <a href="/todos/<%= it.todo.id %>/edit" class="btn">✏️ Edit</a>
+    <form method="POST" action="/todos/<%= it.todo.id %>" style="display: inline;">
+      <input type="hidden" name="_method" value="DELETE">
+      <button type="submit" class="btn btn-danger" onclick="return confirm('Are you sure?')">
+        🗑️ Delete
+      </button>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,28 @@
+<% layout('/layouts/app') %>
+
+<h2><%= it.title %></h2>
+<p><%= it.message %></p>
+
+<div style="margin-top: 2rem;">
+  <h3>Quick Links:</h3>
+  <ul style="list-style: none; padding: 0;">
+    <li style="margin: 1rem 0;">
+      <a href="/todos" class="btn">📝 View Todos (Web)</a>
+    </li>
+    <li style="margin: 1rem 0;">
+      <a href="/api/todos" class="btn" target="_blank">🔌 API Todos (JSON)</a>
+    </li>
+  </ul>
+</div>
+
+<div style="margin-top: 3rem; padding: 1rem; background: #f7fafc; border-radius: 5px;">
+  <h3>Features:</h3>
+  <ul>
+    <li>✅ Laravel-style resource routing</li>
+    <li>✅ Shared domain logic</li>
+    <li>✅ Type-safe validation with Zod</li>
+    <li>✅ Server-side rendering with Eta</li>
+    <li>✅ RESTful API endpoints</li>
+    <li>✅ Edge & serverless ready</li>
+  </ul>
+</div>
