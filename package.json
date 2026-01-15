@@ -33,7 +33,7 @@
   "dependencies": {
     "@aws-sdk/client-s3": "^3.705.0",
     "@aws-sdk/s3-request-presigner": "^3.956.0",
-    "@hono/node-server": "^1.13.7",
+    "@hono/node-server": "^1.19.9",
     "dotenv": "^17.2.3",
     "drizzle-orm": "^0.45.1",
     "eta": "^4.5.0",
